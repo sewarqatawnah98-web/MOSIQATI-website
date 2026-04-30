@@ -1,0 +1,378 @@
+<!doctype html>
+<html>
+    <head>
+  <meta charset="UTF-8">
+  <meta name="description" content="متجر بيع ادوات موسيقية">
+  <meta name="keywords" content="اسعار الادوات الموسيقية ,كمان , عود , بيانو">
+  <meta name="author" content="John Doe">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="websites icon" tybe="png"
+  href="LOGO.png">
+</head>
+<title>MOSIQATI</title>
+<style>
+body{
+  background-color: #f8f6f4;
+}
+  h1{
+    text-align: top;
+    color:#8D4833;
+  }
+  .header{
+    background: url('back header.png') no-repeat center;
+    background-size: cover;
+    height: 150px;
+    position: relative;
+}
+.logo{
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    width: 110px;
+}
+.title{
+    text-align: center;
+    padding-top: 5px;
+    font-size: 40px;
+    color: #7a3e2b;
+    letter-spacing: 3px;
+}
+.navbar{
+    background-color: #7a3e2b;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.navbar a{
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 18px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+.navbar a:hover{
+    background-color: #9c5a3c;
+}
+.search{
+    position: absolute;
+    left: 15px;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+}
+ .cart{ 
+    position: absolute;
+    right: 15px;
+    font-size: 20px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+    .products-section{
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .product-card{
+      width: 300px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      overflow: hidden;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .product-card:hover{
+      transform: translateY(-5px);
+    }
+
+    .product-card img{
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+    .product-name{
+      font-weight: bold;
+      margin-top: 8px;
+      color: #7a3e2b;
+    }
+
+    .product-desc{
+      font-size: 12px;
+      color: #666;
+      padding: 0 8px;
+      margin-bottom: 5px;
+    }
+
+    .product-price{
+      padding: 10px;
+      font-size: 18px;
+      color: #7a3e2b;
+      font-weight: bold;
+    }
+
+    .shop-btn{
+      display: block;
+      margin: 30px auto;
+      padding: 12px 25px;
+      background-color: #7a3e2b;
+      color: white;
+      text-decoration: none;
+      width: fit-content;
+      border-radius: 25px;
+      transition: 0.3s;
+    }
+
+    .shop-btn:hover{
+      background-color: #9c5a3c;
+    }
+        .about-section{
+      background-color: #f5f5f5;
+      padding: 40px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .about-section h2{
+      color: #7a3e2b;
+      margin-bottom: 10px;
+    }
+
+    .about-section p{
+      max-width: 600px;
+      margin: auto;
+      color: #555;
+      line-height: 1.6;
+    }
+    .contact-section{
+      background-color: #7a3e2b;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .contact-section h2{
+      margin-bottom: 10px;
+    }
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+}
+
+.modal-content {
+  background: white;
+  margin: 5% auto;
+  padding: 20px;
+  width: 400px; 
+  border-radius: 15px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 250px; 
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.close {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.add-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  background-color: #7a3e2b;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background-color: #9c5a3c;
+}
+</style>
+<body>
+<div class="header">
+  <img src="LOGO.png" class="logo">
+  <div class="title">MOSIQATI</div>
+</div>
+<div class="navbar">
+
+  <div class="search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </div>
+
+  <a href="home.html">Home</a>
+  <a href="store.html">Store</a>
+  <a href="#">Settings</a>
+  <a href="#">Contact us</a>
+  <a href="#">Gift & Special offers </a>
+
+  <div class="cart">
+    <i class="fa-solid fa-cart-shopping"></i>
+  </div>
+
+</div>
+<h2 style="text-align:center; margin:30px 0; color:#7a3e2b;">
+  Featured Instruments
+</h2>
+
+<div class="products-section">
+  
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="violin.png">
+    <div class="product-name">Violin</div>
+    <div class="product-desc">String instrument used in classical music</div>
+    <div class="product-price">120 JOD</div>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="gitar.webp">
+    <div class="product-name">Guitar</div>
+    <div class="product-desc">Popular instrument for all styles</div>
+    <div class="product-price">90 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="طبلة2.jpg">
+    <div class="product-name">Drum</div>
+    <div class="product-desc">Rhythm instrument used to create powerful beats</div>
+    <div class="product-price">150 JOD</div>
+  </div>
+
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="piano.jpg">
+    <div class="product-name">Piano</div>
+    <div class="product-desc">Classic keyboard instrument</div>
+    <div class="product-price">450 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="violin2.png">
+    <div class="product-name">Violin</div>
+    <div class="product-desc">String instrument used in classical music</div>
+    <div class="product-price">125 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="piano2.jpg">
+    <div class="product-name">Piano</div>
+    <div class="product-desc">Classic keyboard instrument</div>
+    <div class="product-price">455 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="gitar2.jpg">
+    <div class="product-name">Guitar</div>
+    <div class="product-desc">Popular instrument for all styles</div>
+    <div class="product-price">96 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="piano3.webp">
+    <div class="product-name">Piano</div>
+    <div class="product-desc">Classic keyboard instrument</div>
+    <div class="product-price">444 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="trumpet3.jpg">
+    <div class="product-name">trumpet</div>
+    <div class="product-desc">Brass instrument with a bright and strong sound</div>
+    <div class="product-price">180 JOD</div>
+  </div>
+<div class="product-card" onclick="openProduct(this)">
+    <img src="violin3.webp">
+    <div class="product-name">Violin</div>
+    <div class="product-desc">String instrument used in classical music</div>
+    <div class="product-price">120 JOD</div>
+  </div>
+  <div class="product-card" onclick="openProduct(this)">
+    <img src="gitar3.webp">
+    <div class="product-name">Guitar</div>
+    <div class="product-desc">Popular instrument for all styles</div>
+    <div class="product-price">97 JOD</div>
+  </div>
+    <div class="product-card" onclick="openProduct(this)">
+    <img src="mice1.jpg">
+    <div class="product-name">micerophone</div>
+    <div class="product-desc">Perfect for singing and recording clear sound</div>
+    <div class="product-price">50 JOD</div>
+  </div>
+      <div class="product-card" onclick="openProduct(this)">
+    <img src="طبلة 1.webp">
+    <div class="product-name">Drum</div>
+    <div class="product-desc">Rhythm instrument used to create powerful beats</div>
+    <div class="product-price">150 JOD</div>
+  </div>
+        <div class="product-card" onclick="openProduct(this)">
+    <img src="trumpet2.webp">
+    <div class="product-name">trumpet</div>
+    <div class="product-desc">Brass instrument with a bright and strong sound</div>
+    <div class="product-price">180 JOD</div>
+  </div>
+       <div class="product-card" onclick="openProduct(this)">
+    <img src="mice3.jpg">
+    <div class="product-name">micerophone</div>
+    <div class="product-desc">Perfect for singing and recording clear sound</div>
+    <div class="product-price">50 JOD</div>
+  </div>
+      <div class="product-card" onclick="openProduct(this)">
+    <img src="mice2.jpg">
+    <div class="product-name">micerophone</div>
+    <div class="product-desc">Perfect for singing and recording clear sound</div>
+    <div class="product-price">50 JOD</div>
+  </div>
+      <div class="product-card" onclick="openProduct(this)">
+    <img src="trumpet1.webp">
+    <div class="product-name">trumpet</div>
+    <div class="product-desc">Brass instrument with a bright and strong sound</div>
+    <div class="product-price">180 JOD</div>
+  </div>
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeProduct()">&times;</span>
+
+    <img id="modalImg">
+
+    <h2 id="modalName"></h2>
+    <p id="modalPrice"></p>
+
+    <button class="add-btn">Add to Cart</button>
+  </div>
+</div>
+<script>
+function openProduct(card){
+  let img = card.querySelector("img").src;
+  let name = card.querySelector(".product-name").innerText;
+  let price = card.querySelector(".product-price").innerText;
+
+  document.getElementById("modalImg").src = img;
+  document.getElementById("modalName").innerText = name;
+  document.getElementById("modalPrice").innerText = price;
+
+  document.getElementById("productModal").style.display = "block";
+}
+
+function closeProduct(){
+  document.getElementById("productModal").style.display = "none";
+}
+</script>
+</body>
+</html>
